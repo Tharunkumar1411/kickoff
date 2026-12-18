@@ -1,26 +1,85 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Surfaces */
+  --color-ink-dark: #111713;
+  --color-page: #f6f7f4;
+  --color-surface: #ffffff;
+
+  /* Type */
+  --color-ink: #17221b;
+  --color-muted: #68736b;
+  --color-ink-invert: #e9ede6;
+  --color-muted-invert: #a7b0a7;
+
+  /* Line & accent */
+  --color-border: #e3e8e1;
+  --color-border-strong: #c9d2c4;
+  --color-border-invert: #2a322b;
+  --color-accent: #a3c77b;
+  --color-accent-foreground: #0f1a10;
+  --color-accent-hover: #91b86a;
+
+  /* Typography */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  /* Shadows (subtle, corporate) */
+  --shadow-card: 0 1px 2px rgba(23, 34, 27, 0.04),
+    0 8px 24px -12px rgba(23, 34, 27, 0.08);
+  --shadow-lift: 0 2px 4px rgba(23, 34, 27, 0.06),
+    0 16px 40px -16px rgba(23, 34, 27, 0.14);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv11", "ss01";
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-accent) 55%, transparent);
+    color: var(--color-ink);
+  }
+
+  /* Focus ring */
+  :where(a, button, [role="button"], input, textarea, select):focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
