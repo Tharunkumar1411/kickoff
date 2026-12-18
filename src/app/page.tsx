@@ -17,10 +17,10 @@ export default function HomePage() {
       <Services />
       <Solutions />
       <Industries />
-      {/* <FeaturedWork /> */}
-      {/* <Process /> */}
+      <FeaturedWork />
+      <Process />
       <WhyUs />
-      {/* <FAQ /> */}
+      <FAQ />
       <CTA />
     </>
   );
