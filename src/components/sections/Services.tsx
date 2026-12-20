@@ -21,14 +21,14 @@ const services = [
       "Design and build production-grade web and mobile products, from MVP to scale.",
     tags: ["Next.js", "React Native", "TypeScript"],
   },
-  // {
-  //   icon: Sparkles,
-  //   title: "AI Solutions",
-  //   slug: "ai-solutions",
-  //   description:
-  //     "LLM applications, RAG pipelines and agents embedded inside real workflows.",
-  //   tags: ["LLMs", "RAG", "Agents"],
-  // },
+  {
+    icon: Sparkles,
+    title: "AI Solutions",
+    slug: "ai-solutions",
+    description:
+      "LLM applications, RAG pipelines and agents embedded inside real workflows.",
+    tags: ["LLMs", "RAG", "Agents"],
+  },
   {
     icon: PenTool,
     title: "UI/UX Design",

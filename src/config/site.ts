@@ -41,7 +41,7 @@ export const primaryNav = [
 export const footerNav = {
   Services: [
     { label: "Product Engineering", href: "/services/product-engineering" },
-    // { label: "AI Solutions", href: "/services/ai-solutions" },
+    { label: "AI Solutions", href: "/services/ai-solutions" },
     { label: "UI/UX Design", href: "/services/ui-ux-design" },
     { label: "Backend & APIs", href: "/services/backend-api-development" },
     { label: "Cloud & DevOps", href: "/services/cloud-devops" },

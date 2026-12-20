@@ -15,11 +15,11 @@ const pillars = [
     label: "Product Engineering",
     description: "MVPs, SaaS platforms and modern web and mobile apps.",
   },
-  // {
-  //   icon: BrainCircuit,
-  //   label: "AI & Intelligence",
-  //   description: "LLM apps, RAG pipelines, agents and business automation.",
-  // },
+  {
+    icon: BrainCircuit,
+    label: "AI & Intelligence",
+    description: "LLM apps, RAG pipelines, agents and business automation.",
+  },
   {
     icon: PenTool,
     label: "Design & UX",
