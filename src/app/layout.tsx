@@ -3,6 +3,7 @@ import { Inter, Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { site } from "@/config/site";
 
 const inter = Inter({
@@ -50,7 +51,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${inter.variable} ${manrope.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="bg-page text-ink flex min-h-full flex-col font-sans">
+      <body className="bg-page text-ink motion-page-in flex min-h-full flex-col font-sans">
+        <ScrollProgress />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

@@ -5,7 +5,8 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { FadeIn } from "@/components/ui/FadeIn";
+import { Reveal } from "@/components/motion/Reveal";
+import { RevealGroup, RevealItem } from "@/components/motion/RevealGroup";
 import { cn } from "@/lib/cn";
 
 const faqs = [
@@ -49,22 +50,23 @@ export function FAQ() {
     <section aria-labelledby="faq-heading" className="bg-page">
       <Container>
         <div className="grid gap-12 py-24 md:py-28 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
-          <FadeIn>
+          <Reveal>
             <SectionHeading
               eyebrow="FAQ"
               title="Common questions, answered up front."
               description="If something's missing, start a conversation — we'll come back with a straight answer."
             />
-          </FadeIn>
+          </Reveal>
 
-          <ul
-            role="list"
+          <RevealGroup
+            as="ul"
+            stagger={0.05}
             className="divide-y divide-border rounded-xl border border-border bg-surface"
           >
             {faqs.map((item, i) => {
               const isOpen = open === i;
               return (
-                <li key={item.question}>
+                <RevealItem as="li" key={item.question}>
                   <button
                     type="button"
                     aria-expanded={isOpen}
@@ -117,10 +119,10 @@ export function FAQ() {
                       </motion.div>
                     )}
                   </AnimatePresence>
-                </li>
+                </RevealItem>
               );
             })}
-          </ul>
+          </RevealGroup>
         </div>
       </Container>
     </section>

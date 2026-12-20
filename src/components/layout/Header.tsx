@@ -56,17 +56,20 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "relative text-sm font-medium transition-colors duration-200",
+                    "group/nav relative text-sm font-medium transition-colors duration-[var(--motion-dur-sm)]",
                     active ? "text-ink" : "text-muted hover:text-ink",
                   )}
                 >
                   {item.label}
-                  {active && (
-                    <span
-                      aria-hidden
-                      className="absolute -bottom-1.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-accent"
-                    />
-                  )}
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "pointer-events-none absolute -bottom-1.5 left-0 h-px w-full origin-left bg-accent transition-transform duration-[var(--motion-dur-sm)] ease-[var(--motion-ease-out)]",
+                      active
+                        ? "scale-x-100"
+                        : "scale-x-0 group-hover/nav:scale-x-100",
+                    )}
+                  />
                 </Link>
               );
             })}

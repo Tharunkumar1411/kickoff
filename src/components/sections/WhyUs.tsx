@@ -1,7 +1,8 @@
 import { Shield, Sparkles, Users } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { FadeIn } from "@/components/ui/FadeIn";
+import { Reveal } from "@/components/motion/Reveal";
+import { RevealGroup, RevealItem } from "@/components/motion/RevealGroup";
 
 const reasons = [
   {
@@ -41,22 +42,26 @@ export function WhyUs() {
             "radial-gradient(ellipse at 50% 50%, black 40%, transparent 85%)",
         }}
       />
+      <div
+        aria-hidden
+        className="motion-blob-a pointer-events-none absolute top-1/4 right-[-10%] h-72 w-72 rounded-full bg-accent/5 blur-3xl"
+      />
       <Container>
         <div className="grid gap-12 py-24 md:py-28 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-          <FadeIn>
+          <Reveal>
             <SectionHeading
               eyebrow="Why Us"
               tone="dark"
               title="Modern product engineering, without the agency theatre."
               description="We're built for teams that need a partner who can actually ship — not a slide deck."
             />
-          </FadeIn>
+          </Reveal>
 
-          <ul role="list" className="flex flex-col gap-4">
-            {reasons.map((r, i) => (
-              <FadeIn as="li" key={r.title} delay={i * 0.06}>
-                <div className="flex gap-5 rounded-xl border border-border-invert bg-white/[0.02] p-6 transition-colors hover:bg-white/[0.04] md:p-7">
-                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-border-invert bg-ink-dark text-accent">
+          <RevealGroup as="ul" stagger={0.09} className="flex flex-col gap-4">
+            {reasons.map((r) => (
+              <RevealItem as="li" key={r.title}>
+                <div className="group/why flex gap-5 rounded-xl border border-border-invert bg-white/[0.02] p-6 transition-[background-color,border-color,transform] duration-[var(--motion-dur-sm)] hover:-translate-y-0.5 hover:border-accent/40 hover:bg-white/[0.04] md:p-7">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-border-invert bg-ink-dark text-accent transition-[transform,border-color] duration-[var(--motion-dur-sm)] group-hover/why:border-accent group-hover/why:scale-110">
                     <r.icon className="h-5 w-5" aria-hidden />
                   </span>
                   <div className="flex flex-col gap-2">
@@ -68,9 +73,9 @@ export function WhyUs() {
                     </p>
                   </div>
                 </div>
-              </FadeIn>
+              </RevealItem>
             ))}
-          </ul>
+          </RevealGroup>
         </div>
       </Container>
     </section>

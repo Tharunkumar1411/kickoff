@@ -40,6 +40,15 @@
     0 8px 24px -12px rgba(23, 34, 27, 0.08);
   --shadow-lift: 0 2px 4px rgba(23, 34, 27, 0.06),
     0 16px 40px -16px rgba(23, 34, 27, 0.14);
+
+  /* Motion — single source of truth, mirrored in motion/variants.ts */
+  --motion-dur-xs: 180ms;
+  --motion-dur-sm: 280ms;
+  --motion-dur-md: 500ms;
+  --motion-dur-lg: 800ms;
+  --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --motion-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @layer base {
@@ -71,6 +80,38 @@
     border-radius: 4px;
   }
 }
+
+/* Keyframes — used by hero ambient halos, cta drifting blobs, header progress */
+@keyframes halo-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50%      { opacity: 1;    transform: scale(1.04); }
+}
+@keyframes blob-drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(2.5%, 3%, 0) scale(1.08); }
+}
+@keyframes blob-drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(-3%, -2%, 0) scale(1.05); }
+}
+@keyframes float-card {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, -6px, 0); }
+}
+@keyframes underline-sweep {
+  from { transform: scaleX(0); transform-origin: left; }
+  to   { transform: scaleX(1); transform-origin: left; }
+}
+@keyframes page-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.motion-halo-pulse  { animation: halo-pulse 8s ease-in-out infinite; }
+.motion-blob-a      { animation: blob-drift-a 18s ease-in-out infinite; }
+.motion-blob-b      { animation: blob-drift-b 22s ease-in-out infinite; }
+.motion-float-card  { animation: float-card 6s ease-in-out infinite; }
+.motion-page-in     { animation: page-in 500ms var(--motion-ease-out) both; }
 
 /* Respect user motion preferences */
 @media (prefers-reduced-motion: reduce) {

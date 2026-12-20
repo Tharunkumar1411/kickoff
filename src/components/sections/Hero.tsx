@@ -1,35 +1,44 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
+import { AnimatedText } from "@/components/motion/AnimatedText";
+import { CountUp } from "@/components/motion/CountUp";
+import { AnimatedBar } from "@/components/motion/AnimatedBar";
+import { MagneticButton } from "@/components/motion/MagneticButton";
+import { dur, ease } from "@/components/motion/variants";
 import { site } from "@/config/site";
+
+const groupVariants: Variants = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.09, delayChildren: 0.05 },
+  },
+};
+
+const itemVariants: Variants = {
+  hidden: { opacity: 0, y: 22 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: dur.md, ease: ease.out },
+  },
+};
 
 export function Hero() {
   const reduce = useReducedMotion();
-  const fade = (delay = 0) =>
-    reduce
-      ? { initial: false, animate: undefined }
-      : {
-          initial: { opacity: 0, y: 24 },
-          animate: { opacity: 1, y: 0 },
-          transition: {
-            duration: 0.6,
-            delay,
-            ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
-          },
-        };
 
   return (
     <section className="relative isolate overflow-hidden bg-ink-dark text-ink-invert">
-      {/* Subtle ambient halo */}
+      {/* Subtle ambient halo — slow pulse */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
       >
-        <div className="absolute -top-32 left-1/2 h-[520px] w-[760px] -translate-x-1/2 rounded-full bg-accent/10 blur-3xl" />
-        <div className="absolute bottom-0 right-[-10%] h-80 w-80 rounded-full bg-accent/5 blur-3xl" />
+        <div className="motion-halo-pulse absolute -top-32 left-1/2 h-[520px] w-[760px] -translate-x-1/2 rounded-full bg-accent/10 blur-3xl" />
+        <div className="motion-blob-b absolute bottom-0 right-[-10%] h-80 w-80 rounded-full bg-accent/5 blur-3xl" />
       </div>
 
       {/* Fine grid texture */}
@@ -47,25 +56,34 @@ export function Hero() {
 
       <Container>
         <div className="grid items-center gap-12 pt-28 pb-24 md:pt-32 md:pb-28 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:pt-36 lg:pb-32">
-          <div className="flex flex-col gap-8">
+          <motion.div
+            className="flex flex-col gap-8"
+            variants={groupVariants}
+            initial={reduce ? false : "hidden"}
+            animate="visible"
+          >
             <motion.span
-              {...fade(0)}
+              variants={itemVariants}
               className="inline-flex w-fit items-center gap-2 rounded-full border border-border-invert bg-white/[0.03] px-3 py-1.5 font-mono text-xs tracking-[0.18em] uppercase text-muted-invert"
             >
               <Sparkles className="h-3.5 w-3.5 text-accent" aria-hidden />
               Product engineering · AI · Cloud
             </motion.span>
 
-            <motion.h1
-              {...fade(0.08)}
+            <AnimatedText
+              as="h1"
+              immediate
+              text="We turn ambitious ideas into"
+              trailing={
+                <span className="text-accent">
+                  intelligent digital products.
+                </span>
+              }
               className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-balance sm:text-5xl md:text-6xl lg:text-[4.25rem]"
-            >
-              We turn ambitious ideas into{" "}
-              <span className="text-accent">intelligent digital products.</span>
-            </motion.h1>
+            />
 
             <motion.p
-              {...fade(0.16)}
+              variants={itemVariants}
               className="max-w-xl text-lg leading-relaxed text-muted-invert text-pretty"
             >
               We partner with startups and growing businesses to design, build
@@ -74,12 +92,14 @@ export function Hero() {
             </motion.p>
 
             <motion.div
-              {...fade(0.24)}
+              variants={itemVariants}
               className="flex flex-wrap items-center gap-3"
             >
-              <Button href={site.cta.primary.href} size="lg" withArrow>
-                {site.cta.primary.label}
-              </Button>
+              <MagneticButton>
+                <Button href={site.cta.primary.href} size="lg" withArrow>
+                  {site.cta.primary.label}
+                </Button>
+              </MagneticButton>
               <Button
                 href={site.cta.secondary.href}
                 variant="outline-invert"
@@ -90,27 +110,33 @@ export function Hero() {
             </motion.div>
 
             <motion.dl
-              {...fade(0.32)}
+              variants={itemVariants}
               className="grid max-w-md grid-cols-3 gap-6 border-t border-border-invert pt-8"
             >
               {[
-                { value: "15+", label: "Products shipped" },
-                { value: "7", label: "Core services" },
-                { value: "100%", label: "In-house team" },
+                { value: 15, suffix: "+", label: "Products shipped" },
+                { value: 7, suffix: "", label: "Core services" },
+                { value: 100, suffix: "%", label: "In-house team" },
               ].map((s) => (
                 <div key={s.label} className="flex flex-col gap-1">
                   <dt className="font-display text-2xl font-semibold text-ink-invert">
-                    {s.value}
+                    <CountUp to={s.value} suffix={s.suffix} />
                   </dt>
                   <dd className="text-xs text-muted-invert">{s.label}</dd>
                 </div>
               ))}
             </motion.dl>
-          </div>
+          </motion.div>
 
           <motion.div
-            {...fade(0.2)}
             className="relative mx-auto w-full max-w-xl lg:max-w-none"
+            initial={reduce ? false : { opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: dur.lg,
+              delay: 0.25,
+              ease: ease.out,
+            }}
           >
             <HeroVisual />
           </motion.div>
@@ -126,11 +152,11 @@ function HeroVisual() {
       {/* Back glow */}
       <div
         aria-hidden
-        className="absolute -inset-6 rounded-[32px] bg-gradient-to-br from-accent/15 via-transparent to-transparent blur-2xl"
+        className="absolute -inset-6 rounded-[32px] bg-gradient-to-br from-accent/15 via-transparent to-transparent blur-2xl motion-halo-pulse"
       />
 
-      {/* Background product card */}
-      <div className="absolute inset-x-6 top-0 bottom-20 rotate-[-4deg] rounded-2xl border border-border-invert bg-ink-dark/60 p-5 shadow-2xl backdrop-blur-sm">
+      {/* Background product card — slow idle float */}
+      <div className="motion-float-card absolute inset-x-6 top-0 bottom-20 rotate-[-4deg] rounded-2xl border border-border-invert bg-ink-dark/60 p-5 shadow-2xl backdrop-blur-sm [animation-delay:-3s]">
         <div className="flex items-center gap-1.5 pb-4">
           <span className="h-2.5 w-2.5 rounded-full bg-border-invert" />
           <span className="h-2.5 w-2.5 rounded-full bg-border-invert" />
@@ -153,8 +179,8 @@ function HeroVisual() {
         </div>
       </div>
 
-      {/* Foreground primary card */}
-      <div className="absolute inset-x-0 top-8 bottom-0 rotate-[2deg] rounded-2xl border border-border-invert bg-[#15201a] p-6 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]">
+      {/* Foreground primary card — opposite-phase idle float */}
+      <div className="motion-float-card absolute inset-x-0 top-8 bottom-0 rotate-[2deg] rounded-2xl border border-border-invert bg-[#15201a] p-6 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]">
         <div className="flex items-center justify-between pb-5">
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-accent" />
@@ -172,16 +198,17 @@ function HeroVisual() {
             { label: "Core engineering", v: 74, tone: "bg-accent" },
             { label: "AI integration", v: 58, tone: "bg-accent/70" },
             { label: "QA & launch prep", v: 34, tone: "bg-accent/50" },
-          ].map((row) => (
+          ].map((row, i) => (
             <div key={row.label} className="space-y-1.5">
               <div className="flex items-center justify-between text-[11px] font-medium text-ink-invert">
                 <span>{row.label}</span>
                 <span className="font-mono text-muted-invert">{row.v}%</span>
               </div>
               <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/5">
-                <div
+                <AnimatedBar
+                  value={row.v}
+                  delay={0.4 + i * 0.12}
                   className={`h-full rounded-full ${row.tone}`}
-                  style={{ width: `${row.v}%` }}
                 />
               </div>
             </div>

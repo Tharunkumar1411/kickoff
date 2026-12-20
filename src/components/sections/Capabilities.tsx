@@ -7,7 +7,8 @@ import {
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { FadeIn } from "@/components/ui/FadeIn";
+import { Reveal } from "@/components/motion/Reveal";
+import { RevealGroup, RevealItem } from "@/components/motion/RevealGroup";
 
 const pillars = [
   {
@@ -45,7 +46,7 @@ export function Capabilities() {
     >
       <Container>
         <div className="flex flex-col gap-10 py-20 md:py-24">
-          <FadeIn>
+          <Reveal>
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div className="flex max-w-xl flex-col gap-3">
                 <Eyebrow>Capabilities</Eyebrow>
@@ -62,16 +63,17 @@ export function Capabilities() {
                 customer without handoffs.
               </p>
             </div>
-          </FadeIn>
+          </Reveal>
 
-          <ul
-            role="list"
+          <RevealGroup
+            as="ul"
+            stagger={0.06}
             className="grid gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-5"
           >
-            {pillars.map(({ icon: Icon, label, description }, i) => (
-              <FadeIn key={label} as="li" delay={i * 0.04}>
-                <div className="flex h-full flex-col gap-4 bg-surface p-6 transition-colors hover:bg-page">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-page text-ink">
+            {pillars.map(({ icon: Icon, label, description }) => (
+              <RevealItem key={label} as="li">
+                <div className="group/cap flex h-full flex-col gap-4 bg-surface p-6 transition-colors duration-[var(--motion-dur-sm)] hover:bg-page">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-page text-ink transition-[background-color,border-color,color,transform] duration-[var(--motion-dur-sm)] group-hover/cap:border-accent group-hover/cap:bg-accent group-hover/cap:text-accent-foreground group-hover/cap:-rotate-3">
                     <Icon className="h-5 w-5" aria-hidden />
                   </span>
                   <div className="flex flex-col gap-1.5">
@@ -83,9 +85,9 @@ export function Capabilities() {
                     </p>
                   </div>
                 </div>
-              </FadeIn>
+              </RevealItem>
             ))}
-          </ul>
+          </RevealGroup>
         </div>
       </Container>
     </section>

@@ -2,7 +2,8 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { FadeIn } from "@/components/ui/FadeIn";
+import { Reveal } from "@/components/motion/Reveal";
+import { RevealGroup, RevealItem } from "@/components/motion/RevealGroup";
 
 const projects = [
   {
@@ -119,7 +120,7 @@ export function FeaturedWork() {
     >
       <Container>
         <div className="flex flex-col gap-12 py-24 md:py-28">
-          <FadeIn>
+          <Reveal>
             <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <SectionHeading
                 eyebrow="Featured Work"
@@ -137,20 +138,26 @@ export function FeaturedWork() {
                 />
               </Link>
             </div>
-          </FadeIn>
+          </Reveal>
 
-          <ul role="list" className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {projects.map((p, i) => (
-              <FadeIn as="li" key={p.slug} delay={(i % 3) * 0.05}>
+          <RevealGroup
+            as="ul"
+            stagger={0.1}
+            className="grid gap-5 md:grid-cols-2 lg:grid-cols-3"
+          >
+            {projects.map((p) => (
+              <RevealItem as="li" key={p.slug}>
                 <Link
                   href={`/work/${p.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-[var(--shadow-lift)]"
+                  className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface transition-[transform,border-color,box-shadow] duration-[var(--motion-dur-md)] hover:-translate-y-1 hover:border-border-strong hover:shadow-[var(--shadow-lift)]"
                 >
                   <div
                     className={`relative aspect-[5/3] overflow-hidden border-b border-border bg-gradient-to-br ${p.accent} bg-page`}
                   >
-                    <MiniVisual kind={p.visual} />
-                    <span className="absolute top-3 left-3 rounded-full bg-ink-dark/90 px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] uppercase text-ink-invert">
+                    <div className="h-full w-full transition-transform duration-[var(--motion-dur-lg)] ease-[var(--motion-ease-out)] group-hover:scale-[1.04]">
+                      <MiniVisual kind={p.visual} />
+                    </div>
+                    <span className="absolute top-3 left-3 rounded-full bg-ink-dark/90 px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] uppercase text-ink-invert transition-transform duration-[var(--motion-dur-sm)] group-hover:-translate-y-0.5">
                       {p.label}
                     </span>
                   </div>
@@ -159,7 +166,7 @@ export function FeaturedWork() {
                     <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-muted">
                       {p.industry}
                     </span>
-                    <h3 className="font-display text-lg font-semibold text-ink">
+                    <h3 className="font-display text-lg font-semibold text-ink transition-colors duration-[var(--motion-dur-sm)] group-hover:text-accent-foreground">
                       {p.title}
                     </h3>
                     <p className="text-sm leading-relaxed text-muted text-pretty">
@@ -169,7 +176,7 @@ export function FeaturedWork() {
                       {p.tech.map((t) => (
                         <li
                           key={t}
-                          className="rounded border border-border bg-page px-2 py-0.5 font-mono text-[11px] text-muted"
+                          className="rounded border border-border bg-page px-2 py-0.5 font-mono text-[11px] text-muted transition-colors duration-[var(--motion-dur-sm)] group-hover:border-border-strong"
                         >
                           {t}
                         </li>
@@ -177,9 +184,9 @@ export function FeaturedWork() {
                     </ul>
                   </div>
                 </Link>
-              </FadeIn>
+              </RevealItem>
             ))}
-          </ul>
+          </RevealGroup>
         </div>
       </Container>
     </section>
